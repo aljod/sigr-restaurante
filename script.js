@@ -95,6 +95,6 @@ function crearNuevoPlato() {
     renderMenu();
     alert("Plato guardado en la línea base del sistema.");
 }
-
+//inicio
 // INICIO
 renderMenu();
