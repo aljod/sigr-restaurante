@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGR | Sistema Integral de Gestión de Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SIGR<span>PREMIUM</span></div>
+        <div class="nav-actions" id="nav-actions">
+            <button class="btn-outline" onclick="abrirModal('modal-login')">Acceso Staff</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Experiencia Gastronómica</h1>
+            <p>Gestión inteligente para el restaurante moderno</p>
+            <div class="hero-btns">
+                <button class="btn-gold" onclick="document.getElementById('modulo-reservas').scrollIntoView()">Reservar Mesa</button>
+                <button class="btn-white" onclick="document.getElementById('menu-section').scrollIntoView()">Ver Menú</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="menu-section" class="section">
+            <div class="section-header">
+                <h2>Nuestro Menú Digital</h2>
+                <div class="tabs" id="menu-tabs">
+                    <button class="tab-btn active" onclick="filtrarMenu('Todos')">Todos</button>
+                    <button class="tab-btn" onclick="filtrarMenu('Fuertes')">Platos Fuertes</button>
+                    <button class="tab-btn" onclick="filtrarMenu('Postres')">Postres</button>
+                </div>
+            </div>
+            <div class="main-layout">
+                <div class="grid" id="menu-grid">
+                    </div>
+
+                <aside class="order-sidebar">
+                    <h3>Comanda Actual</h3>
+                    <div id="cart-items" class="cart-items">
+                        <p class="empty-msg">No hay platos seleccionados.</p>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="price-row"><span>Subtotal:</span> <span id="subtotal">$0</span></div>
+                        <div class="price-row"><span>IVA (19%):</span> <span id="iva">$0</span></div>
+                        <div class="price-row total"><span>Total:</span> <span id="total">$0</span></div>
+                        <button class="btn-primary" onclick="confirmarPedido()">Enviar Pedido</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="admin-panel" class="section admin-view" style="display: none;">
+            <div class="section-header">
+                <h2>Panel Administrativo</h2>
+                <button class="btn-outline" onclick="logout()">Cerrar Sesión</button>
+            </div>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>Gestión de Platos (CRUD)</h3>
+                    <div class="form-group">
+                        <input type="text" id="crud-nombre" placeholder="Nombre del plato">
+                        <input type="number" id="crud-precio" placeholder="Precio ($)">
+                        <select id="crud-cat">
+                            <option value="Fuertes">Plato Fuerte</option>
+                            <option value="Postres">Postre</option>
+                            <option value="Bebidas">Bebida</option>
+                        </select>
+                        <button class="btn-gold" onclick="crearNuevoPlato()">Guardar en Línea Base</button>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <h3>Cierre de Caja Diario</h3>
+                    <div class="stats-box">
+                        <p>Ventas Totales: <span id="caja-monto">$0</span></p>
+                        <p>Pedidos Completados: <span id="pedidos-count">0</span></p>
+                    </div>
+                    <button class="btn-primary" onclick="alert('Reporte generado y enviado al correo del administrador.')">Generar Reporte PDF</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-login" class="modal">
+        <div class="modal-body">
+            <span class="close" onclick="cerrarModal('modal-login')">&times;</span>
+            <h3>Autenticación Staff</h3>
+            <p>Ingrese sus credenciales de acceso</p>
+            <input type="text" id="login-user" placeholder="Usuario">
+            <input type="password" id="login-pass" placeholder="Contraseña">
+            <button class="btn-primary" onclick="autenticar()">Iniciar Sesión</button>
+        </div>
+    </div>
+
+    <div id="modulo-reservas" class="modal">
+        <div class="modal-body">
+            <span class="close" onclick="cerrarModal('modulo-reservas')">&times;</span>
+            <h3>Reservar una Mesa</h3>
+            <div class="form-group">
+                <label>Fecha:</label>
+                <input type="date" id="res-fecha">
+                <label>Hora:</label>
+                <input type="time" id="res-hora">
+                <label>Comensales:</label>
+                <select>
+                    <option>2 Personas</option>
+                    <option>4 Personas</option>
+                    <option>6+ Personas</option>
+                </select>
+                <button class="btn-gold" onclick="confirmarReserva()">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
